@@ -11,7 +11,7 @@
 | `lich-sx.html` | Lịch sản xuất |
 | `control-huyet-hoc-qc-program.html` | R&D QC Program – CBC-Monitor2 |
 | `lien-he.html` | Liên hệ |
-| `assets/style.css`, `assets/main.js`, `assets/logo.webp` | Giao diện, menu điện thoại, ô tìm theo model, logo |
+| (không có thư mục phụ) | Giao diện, script và logo đã nằm sẵn trong từng file `.html` |
 | `.nojekyll` | Để GitHub Pages phục vụ file nguyên trạng (file ẩn, cứ để kèm) |
 
 Mọi link giữa các trang là link tương đối: chạy được khi mở trên máy, trên GitHub Pages và trên bất kỳ hosting nào.
@@ -20,7 +20,7 @@ Mọi link giữa các trang là link tương đối: chạy được khi mở t
 
 1. Giải nén file zip.
 2. Vào repository trên GitHub → **Add file → Upload files**.
-3. Kéo **toàn bộ nội dung bên trong** thư mục đã giải nén vào (gồm các file `.html` và thư mục `assets`), **không** kéo cả thư mục ngoài cùng.
+3. Kéo **toàn bộ nội dung bên trong** thư mục đã giải nén vào (7 file `.html` và file `.nojekyll`), **không** kéo cả thư mục ngoài cùng.
    - Nếu đã có `index.html` cũ, GitHub sẽ ghi đè bằng bản mới.
 4. Bấm **Commit changes**.
 5. **Settings → Pages → Branch: main / (root) → Save** (nếu chưa bật).
@@ -36,5 +36,5 @@ Mọi link giữa các trang là link tương đối: chạy được khi mở t
 ## Sửa nội dung
 
 - Mở file `.html` bằng VS Code / Notepad và sửa chữ trực tiếp.
-- Đổi màu nhấn: trong `assets/style.css`, sửa `--accent:#C8102E`.
+- Đổi màu nhấn: trong từng file `.html`, tìm và sửa `--accent:#C8102E`.
 - Ô "Tìm control theo model máy" tìm trong thuộc tính `data-search` của từng sản phẩm. Khi thêm model mới, thêm cả vào danh sách model và vào `data-search`.
