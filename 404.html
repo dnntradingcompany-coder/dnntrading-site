@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Đang chuyển trang… – DNN Trading</title>
+<script>
+(function () {
+  // Gốc của site: "/" trên tên miền riêng, "/<tên-repo>/" trên github.io
+  var parts = location.pathname.split('/').filter(Boolean);
+  var base = /github\.io$/.test(location.hostname) && parts.length ? '/' + parts.shift() + '/' : '/';
+  var path = parts.join('/').toLowerCase().replace(/\/+$/, '');
+
+  // Trang cũ (WordPress) -> trang mới
+  var pages = {
+    'control-huyet-hoc-5tp': 'control-huyet-hoc-5tp.html',
+    'control-huyet-hoc-3tp': 'control-huyet-hoc-3tp.html',
+    'tai-lieu': 'tai-lieu.html',
+    'lich-sx': 'lich-sx.html',
+    'control-huyet-hoc-qc-program': 'control-huyet-hoc-qc-program.html',
+    'lien-he': 'lien-he.html',
+    'shop': 'index.html',
+    'cua-hang': 'index.html'
+  };
+  // Hướng dẫn sử dụng cũ: /tai-lieu/<slug>/ hoặc /wp-content/uploads/.../<tên>.pdf
+  var pdfs = ['1_HDSD_CBC-3D_2025','2_HDSD_CBC-3DforMindray_2025','3_HDSD_CBC-3K_2025','4_HDSD_CBC-5D_2025','5_HDSD_CBC-5DMR_2025','6_HDSD_CBC-ST-Plus_2025','7_HDSD_CBC-X_2025','8_HDSD_CBC-Tech_2025','9_HDSD_CBC-CAL-Plus_2025','10_HDSD_CD-CAL_2025','11_HDSD_NEK-CAL_2025','12_HDSD_SEDRite-III_2025','13_HDSD_SEDRite-Plus_2025','14_HDSD_Body-Fluid_2025','15_HDSD_CBC-7_2025','16_HDSD_Tech-Cal_2025','17_HDSD_-CBC-DH_2025','18_HDSD_CBC-PIX_2025','19_CBC-SYS_2025','20_HDSD_ADVIA-Retic-Plus_2025','21_HDSD_RETIC-I_2025','22_HDSD_3K-Retic_2025','23_HDSD_XERet-Control_2025','24_HDSD_Body-Fluid-I_2025','25_HDSD_Sickle-QC_2025','26_HDSD_FETALtrol_2025'];
+  function key(s) { return s.toLowerCase().replace(/\.pdf$/, '').replace(/[^a-z0-9]/g, ''); }
+
+  var target = null;
+  if (pages[path]) target = pages[path];
+  else if (/^(tai-lieu|wp-content)\//.test(path)) {
+    var last = key(path.split('/').pop());
+    for (var i = 0; i < pdfs.length; i++) if (key(pdfs[i]) === last) { target = pdfs[i] + '.pdf'; break; }
+    if (!target && /4827/.test(path)) target = 'lich-sx.html';
+    if (!target) target = 'tai-lieu.html';
+  }
+  if (target) { location.replace(base + target); return; }
+  window.__base = base;
+})();
+</script>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#2B2F33;background:#F3F4F8;border-top:6px solid #0278D4;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+main{max-width:520px;display:flex;flex-direction:column;gap:16px;align-items:center}
+h1{margin:0;font-size:32px}
+p{margin:0;color:#5A5F66}
+a.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:10px;background:#0278D4;color:#fff;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Không tìm thấy trang</h1>
+  <p>Trang bạn tìm có thể đã được chuyển sang địa chỉ mới.</p>
+  <a class="btn" id="home" href="/">Về trang chủ DNN Trading</a>
+</main>
+<script>document.getElementById('home').href = window.__base || '/';</script>
+</body>
+</html>
